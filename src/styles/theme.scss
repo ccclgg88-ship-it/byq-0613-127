@@ -1,0 +1,92 @@
+$color-primary: #5C4A3D;
+$color-primary-light: #7A6555;
+$color-primary-dark: #3D3028;
+
+$color-secondary: #8B7355;
+$color-accent: #A68B6B;
+$color-warm: #E8DFD5;
+
+$color-success: #6B8E6B;
+$color-warning: #C4864E;
+$color-error: #B85A5A;
+$color-info: #6B7E8E;
+
+$color-bg-page: #F5F0E8;
+$color-bg-card: #E8E0D5;
+$color-bg-card-alt: #F0E8DF;
+$color-bg-hover: #D4C9BC;
+
+$color-text-primary: #3D3D3D;
+$color-text-secondary: #5C5C5C;
+$color-text-tertiary: #8B8B8B;
+$color-text-disabled: #B8B8B8;
+$color-text-white: #F5F0E8;
+
+$color-border: #C4B5A5;
+$color-divider: #D4C9BC;
+
+$color-noise: rgba(92, 74, 61, 0.03);
+$color-glitch: rgba(184, 90, 90, 0.4);
+$color-vintage: rgba(139, 115, 85, 0.1);
+
+$font-family-display: 'Georgia', 'Times New Roman', serif;
+$font-family-body: 'Georgia', serif;
+$font-family-mono: 'Courier New', monospace;
+
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-lg: 32rpx;
+$font-size-xl: 40rpx;
+$font-size-2xl: 56rpx;
+$font-size-3xl: 72rpx;
+
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+
+$shadow-sm: 2rpx 2rpx 8rpx rgba(61, 61, 61, 0.1);
+$shadow-md: 4rpx 4rpx 16rpx rgba(61, 61, 61, 0.15);
+$shadow-lg: 8rpx 8rpx 32rpx rgba(61, 61, 61, 0.2);
+
+$animate-glitch: glitch 0.3s ease-in-out;
+$animate-float: float 3s ease-in-out infinite;
+$animate-shake: shake 0.5s ease-in-out;
+$animate-fade-in: fadeIn 0.5s ease-out;
+$animate-slide-up: slideUp 0.4s ease-out;
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2rpx, 2rpx); }
+  40% { transform: translate(-2rpx, -2rpx); }
+  60% { transform: translate(2rpx, 2rpx); }
+  80% { transform: translate(2rpx, -2rpx); }
+  100% { transform: translate(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-4rpx) rotate(-1deg); }
+  75% { transform: translateX(4rpx) rotate(1deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,106 @@
+@use '@/styles/theme.scss' as *;
+
+.productCard {
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stickers {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.sticker {
+  position: absolute;
+  background: $color-primary-dark;
+  color: $color-text-white;
+  font-size: $font-size-xs;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+  box-shadow: 2rpx 2rpx 0 rgba(0, 0, 0, 0.2);
+}
+
+.info {
+  padding: $spacing-sm;
+}
+
+.name {
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+  font-weight: bold;
+  display: block;
+  margin-bottom: $spacing-xs;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.description {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: $spacing-sm;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: $spacing-xs;
+}
+
+.price {
+  font-size: $font-size-lg;
+  color: $color-primary-dark;
+  font-family: $font-family-mono;
+}
+
+.currency {
+  font-size: $font-size-sm;
+}
+
+.exchangeText {
+  font-size: $font-size-xs;
+  color: $color-info;
+  font-style: italic;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.tag {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background: $color-bg-card-alt;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+}

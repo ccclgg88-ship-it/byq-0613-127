@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+
+.glitchTitle {
+  position: relative;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  
+  .mainText {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .glitchLayer1,
+  .glitchLayer2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+  }
+  
+  .glitchLayer1 {
+    color: $color-error;
+    animation: glitch1 2s infinite;
+  }
+  
+  .glitchLayer2 {
+    color: $color-info;
+    animation: glitch2 3s infinite;
+  }
+}
+
+@keyframes glitch1 {
+  0%, 90%, 100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  91% {
+    transform: translate(-4rpx, 2rpx);
+    clip-path: inset(20rpx 0 60rpx 0);
+  }
+  92% {
+    transform: translate(4rpx, -2rpx);
+    clip-path: inset(40rpx 0 40rpx 0);
+  }
+  93% {
+    transform: translate(-2rpx, 4rpx);
+    clip-path: inset(60rpx 0 20rpx 0);
+  }
+  94% {
+    transform: translate(2rpx, -4rpx);
+    clip-path: inset(10rpx 0 70rpx 0);
+  }
+}
+
+@keyframes glitch2 {
+  0%, 90%, 100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+  91% {
+    transform: translate(4rpx, -2rpx);
+    clip-path: inset(30rpx 0 50rpx 0);
+  }
+  92% {
+    transform: translate(-4rpx, 2rpx);
+    clip-path: inset(50rpx 0 30rpx 0);
+  }
+  93% {
+    transform: translate(2rpx, -4rpx);
+    clip-path: inset(10rpx 0 70rpx 0);
+  }
+  94% {
+    transform: translate(-2rpx, 4rpx);
+    clip-path: inset(70rpx 0 10rpx 0);
+  }
+}

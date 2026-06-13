@@ -1,0 +1,291 @@
+@use '@/styles/theme.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+  
+  &.nightMode {
+    background: #1a1a1a;
+    
+    .time, .descText, .navLabel, .surpriseTitle, .surpriseHint, .footerText, .footerVersion, .subtitleLine {
+      color: #e0e0e0;
+    }
+    
+    .navCard {
+      background: #2a2a2a;
+      border-color: #4a4a4a;
+    }
+    
+    .surpriseBox {
+      background: #252525;
+      border-color: #4a4a4a;
+    }
+    
+    .logo {
+      color: #fff;
+    }
+  }
+}
+
+.noiseOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-sm 0;
+}
+
+.time {
+  font-family: $font-family-mono;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  letter-spacing: 4rpx;
+}
+
+.nightIndicator {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-error;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.logoSection {
+  text-align: center;
+  margin: $spacing-xl * 2 0;
+}
+
+.logo {
+  font-size: 120rpx;
+  font-family: $font-family-display;
+  color: $color-primary-dark;
+  font-weight: bold;
+  position: relative;
+  letter-spacing: -8rpx;
+  
+  &.glitch {
+    animation: glitch-text 0.3s ease-in-out;
+    
+    &::before, &::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    &::before {
+      left: 4rpx;
+      color: $color-error;
+      animation: glitch-anim-1 0.3s infinite linear alternate-reverse;
+      clip-path: inset(20% 0 60% 0);
+    }
+    
+    &::after {
+      left: -4rpx;
+      color: $color-info;
+      animation: glitch-anim-2 0.3s infinite linear alternate-reverse;
+      clip-path: inset(60% 0 10% 0);
+    }
+  }
+}
+
+@keyframes glitch-text {
+  0% { transform: translate(0); }
+  20% { transform: translate(-4rpx, 4rpx); }
+  40% { transform: translate(-4rpx, -4rpx); }
+  60% { transform: translate(4rpx, 4rpx); }
+  80% { transform: translate(4rpx, -4rpx); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(30% 0 50% 0); }
+  25% { clip-path: inset(70% 0 10% 0); }
+  50% { clip-path: inset(10% 0 70% 0); }
+  75% { clip-path: inset(50% 0 30% 0); }
+  100% { clip-path: inset(20% 0 60% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(60% 0 20% 0); }
+  25% { clip-path: inset(10% 0 70% 0); }
+  50% { clip-path: inset(80% 0 5% 0); }
+  75% { clip-path: inset(30% 0 50% 0); }
+  100% { clip-path: inset(50% 0 30% 0); }
+}
+
+.subtitle {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+}
+
+.subtitleLine {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  font-family: $font-family-mono;
+  letter-spacing: 8rpx;
+}
+
+.description {
+  text-align: center;
+  margin: $spacing-xl 0;
+}
+
+.descText {
+  display: block;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  margin: $spacing-sm 0;
+  font-style: italic;
+}
+
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-lg;
+  margin: $spacing-xl 0;
+}
+
+.navCard {
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.rotate0 { transform: rotate(-1.5deg); }
+.rotate1 { transform: rotate(2deg); }
+.rotate2 { transform: rotate(-2.5deg); }
+.rotate3 { transform: rotate(1deg); }
+
+.navCardHover {
+  transform: scale(1.02) rotate(0deg) !important;
+}
+
+.navIcon {
+  font-size: 56rpx;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.navLabel {
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+}
+
+.navGlow {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(166, 139, 107, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.navCard:active .navGlow {
+  opacity: 1;
+}
+
+.surpriseSection {
+  margin: $spacing-xl 0;
+}
+
+.surpriseBox {
+  background: $color-bg-card-alt;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  text-align: center;
+  position: relative;
+}
+
+.surpriseTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.surpriseHint {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.surpriseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  background: $color-primary-dark;
+  border-radius: 50%;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.9);
+    background: $color-primary;
+  }
+}
+
+.surpriseButtonText {
+  font-size: $font-size-xl;
+  color: $color-text-white;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-xl;
+  padding-bottom: $spacing-xl;
+}
+
+.footerText {
+  font-size: $font-size-xs;
+  color: $color-text-disabled;
+  font-family: $font-family-mono;
+  letter-spacing: 4rpx;
+}
+
+.footerVersion {
+  font-size: $font-size-xs;
+  color: $color-text-disabled;
+  margin-top: $spacing-xs;
+  display: block;
+}

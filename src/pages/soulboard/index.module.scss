@@ -1,0 +1,248 @@
+@use '@/styles/theme.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg;
+  padding-bottom: 120rpx;
+}
+
+.noiseOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-family: $font-family-display;
+  color: $color-primary-dark;
+  font-weight: bold;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  font-style: italic;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: $color-bg-card-alt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+}
+
+.avatarIcon {
+  font-size: 40rpx;
+}
+
+.userDetails {
+  flex: 1;
+}
+
+.nickname {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.userTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.userTag {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background: $color-bg-card-alt;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+}
+
+.toolbar {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.toolButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  transition: all 0.3s ease;
+  
+  &.active {
+    background: $color-primary-dark;
+    
+    .toolLabel {
+      color: $color-text-white;
+    }
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.toolIcon {
+  font-size: $font-size-lg;
+  margin-right: $spacing-xs;
+}
+
+.toolLabel {
+  font-size: $font-size-base;
+  color: $color-text-primary;
+}
+
+.boardContainer {
+  background: $color-bg-card;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  min-height: 600rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.board {
+  position: relative;
+  min-height: 560rpx;
+}
+
+.boardItem {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &.selected {
+    outline: 2rpx dashed $color-primary;
+    outline-offset: 4rpx;
+  }
+  
+  &:active {
+    transform: scale(1.1) !important;
+  }
+}
+
+.text {
+  padding: $spacing-sm;
+  background: rgba(232, 224, 213, 0.9);
+  border-radius: $radius-sm;
+  max-width: 280rpx;
+}
+
+.textContent {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+  line-height: 1.6;
+}
+
+.image {
+  border-radius: $radius-sm;
+  overflow: hidden;
+}
+
+.imageContent {
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.sticker {
+  background: rgba(166, 139, 107, 0.1);
+  border-radius: $radius-sm;
+  padding: $spacing-xs $spacing-sm;
+}
+
+.stickerContent {
+  font-size: 48rpx;
+}
+
+.deleteButton {
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: $color-error;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteIcon {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+}
+
+.emptyBoard {
+  text-align: center;
+  padding: $spacing-xl * 2 0;
+}
+
+.emptyIcon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.emptyText {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.emptyHint {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-xl;
+  padding: $spacing-lg 0;
+}
+
+.footerText {
+  font-size: $font-size-xs;
+  color: $color-text-disabled;
+  font-family: $font-family-mono;
+}

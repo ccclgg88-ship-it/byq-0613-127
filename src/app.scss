@@ -1,0 +1,116 @@
+@use '@/styles/variables.scss' as *;
+
+page {
+  background-color: $color-bg-page;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: $color-text-primary;
+  min-height: 100vh;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-bg-page;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-border;
+  border-radius: 2rpx;
+}
+
+.glitch-text {
+  position: relative;
+  
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  &::before {
+    left: 2rpx;
+    text-shadow: -2rpx 0 $color-error;
+    clip: rect(24rpx, 550rpx, 90rpx, 0);
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+  }
+  
+  &::after {
+    left: -2rpx;
+    text-shadow: -2rpx 0 $color-info;
+    clip: rect(85rpx, 550rpx, 140rpx, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(30rpx, 9999rpx, 10rpx, 0); }
+  25% { clip: rect(50rpx, 9999rpx, 150rpx, 0); }
+  50% { clip: rect(10rpx, 9999rpx, 80rpx, 0); }
+  75% { clip: rect(120rpx, 9999rpx, 180rpx, 0); }
+  100% { clip: rect(20rpx, 9999rpx, 50rpx, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(60rpx, 9999rpx, 170rpx, 0); }
+  25% { clip: rect(10rpx, 9999rpx, 40rpx, 0); }
+  50% { clip: rect(90rpx, 9999rpx, 130rpx, 0); }
+  75% { clip: rect(140rpx, 9999rpx, 190rpx, 0); }
+  100% { clip: rect(70rpx, 9999rpx, 120rpx, 0); }
+}
+
+.collage-item {
+  transform-origin: center center;
+}
+
+.rotate-slight {
+  transform: rotate(-1deg);
+}
+
+.rotate-slight-positive {
+  transform: rotate(1.5deg);
+}
+
+.rotate-medium {
+  transform: rotate(-2.5deg);
+}
+
+.rotate-medium-positive {
+  transform: rotate(2deg);
+}
+
+.sticker-shadow {
+  box-shadow: 4rpx 4rpx 0 $color-primary-dark;
+}
+
+.paper-texture {
+  background: linear-gradient(
+    135deg,
+    $color-bg-card 0%,
+    $color-bg-card-alt 50%,
+    $color-bg-card 100%
+  );
+}
+
+.handwritten {
+  font-family: 'Comic Sans MS', 'Brush Script MT', cursive;
+}

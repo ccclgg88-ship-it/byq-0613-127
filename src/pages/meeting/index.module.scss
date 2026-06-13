@@ -1,0 +1,230 @@
+@use '@/styles/theme.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg;
+  padding-bottom: 120rpx;
+}
+
+.noiseOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-family: $font-family-display;
+  color: $color-primary-dark;
+  font-weight: bold;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  font-style: italic;
+}
+
+.tagSection {
+  margin-bottom: $spacing-lg;
+}
+
+.tagTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.tagItem {
+  background: $color-bg-card-alt;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-sm;
+  padding: $spacing-xs $spacing-md;
+  transition: all 0.3s ease;
+  
+  &.active {
+    background: $color-primary-dark;
+    
+    .tagText {
+      color: $color-text-white;
+    }
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.tagRotate0 { transform: rotate(-1deg); }
+.tagRotate1 { transform: rotate(1.5deg); }
+.tagRotate2 { transform: rotate(-0.5deg); }
+.tagRotate3 { transform: rotate(1deg); }
+.tagRotate4 { transform: rotate(-1.5deg); }
+
+.tagText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-family: $font-family-mono;
+}
+
+.roomSection {
+  margin-bottom: $spacing-lg;
+}
+
+.roomTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.roomList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.roomCard {
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.98) !important;
+  }
+}
+
+.roomRotate0 { transform: rotate(-0.5deg); }
+.roomRotate1 { transform: rotate(0.8deg); }
+.roomRotate2 { transform: rotate(-1deg); }
+.roomRotate3 { transform: rotate(0.3deg); }
+
+.roomHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.roomName {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-family: $font-family-display;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  
+  &.active .statusDot {
+    background: $color-success;
+    animation: pulse 2s infinite;
+  }
+  
+  &.inactive .statusDot {
+    background: $color-text-disabled;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.statusDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: $spacing-xs;
+}
+
+.statusText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.roomParticipants {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.participantsIcon {
+  font-size: $font-size-base;
+  margin-right: $spacing-xs;
+}
+
+.participantsCount {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.roomTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.roomTag {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  background: $color-bg-card-alt;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+}
+
+.noReadReceipt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-card-alt;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.noReceiptIcon {
+  font-size: $font-size-lg;
+  margin-right: $spacing-sm;
+}
+
+.noReceiptText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-xl;
+  padding: $spacing-lg 0;
+}
+
+.footerText {
+  font-size: $font-size-xs;
+  color: $color-text-disabled;
+  font-family: $font-family-mono;
+}
